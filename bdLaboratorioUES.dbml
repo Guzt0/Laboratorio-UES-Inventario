@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="LaboratorioUES" Class="bdLaboratorioUESDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=DESKTOP-A1NDLJI\SQLEXPRESS;Initial Catalog=LaboratorioUES;Integrated Security=True" SettingsObjectName="Laboratorio_UES_Inventario.Properties.Settings" SettingsPropertyName="LaborarioUESConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="dbo.Agrega_Material" Method="Agrega_Material">
+    <Parameter Name="Codigo" Parameter="codigo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="Descripción" Parameter="descripción" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="Cantidad" Parameter="cantidad" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Agregar_Equipo" Method="Agregar_Equipo">
+    <Parameter Name="Codigo" Parameter="codigo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="Cantidad" Parameter="cantidad" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Disponibilidad" Parameter="disponibilidad" Type="System.String" DbType="VarChar(50)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.BuscarPorCodigo" Method="BuscarPorCodigo">
+    <Parameter Name="codigo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="msj" Type="System.String" DbType="VarChar(50)" Direction="InOut" />
+    <ElementType Name="BuscarPorCodigoResult">
+      <Column Name="Codigo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripción" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Cantidad" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Disponibilidad" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.Agregar_Material_Solicitado" Method="Agregar_Material_Solicitado">
+    <Parameter Name="Codigo" Parameter="codigo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="Cantidad" Parameter="cantidad" Type="System.Int32" DbType="Int" />
+    <Parameter Name="msj" Type="System.String" DbType="VarChar(50)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Eliminar_Equipo_De_Solicitud" Method="Eliminar_Equipo_De_Solicitud">
+    <Parameter Name="Codigo" Parameter="codigo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="Cantidad" Parameter="cantidad" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Agregar_Solicitud" Method="Agregar_Solicitud">
+    <Parameter Name="IDAlumno" Parameter="iDAlumno" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.EliminarAlumnoPorExpediente" Method="EliminarAlumnoPorExpediente">
+    <Parameter Name="Expediente" Parameter="expediente" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.ModificarAlumnoPorExpediente" Method="ModificarAlumnoPorExpediente">
+    <Parameter Name="Expediente" Parameter="expediente" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ApellidoPaterno" Parameter="apellidoPaterno" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ApellidoMaterno" Parameter="apellidoMaterno" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="Carrera" Parameter="carrera" Type="System.String" DbType="VarChar(50)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.AgregarAlumno" Method="AgregarAlumno">
+    <Parameter Name="Expediente" Parameter="expediente" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ApellidoPaterno" Parameter="apellidoPaterno" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ApellidoMaterno" Parameter="apellidoMaterno" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="Carrera" Parameter="carrera" Type="System.String" DbType="VarChar(50)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Eliminar_Equipo" Method="Eliminar_Equipo">
+    <Parameter Name="IDEquipo" Parameter="iDEquipo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Buscar_Por_Descripcion" Method="Buscar_Por_Descripcion">
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="Buscar_Por_DescripcionResult">
+      <Column Name="Codigo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripción" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Cantidad" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Disponibilidad" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.Eliminar_Material" Method="Eliminar_Material">
+    <Parameter Name="Codigo" Parameter="codigo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.BuscarPorExpediente" Method="BuscarPorExpediente">
+    <Parameter Name="expediente" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="msj" Type="System.String" DbType="VarChar(50)" Direction="InOut" />
+    <ElementType Name="BuscarPorExpedienteResult">
+      <Column Name="Expediente" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Apellido_Paterno" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Apellido_Materno" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Carrera" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.Devolución_de_equipos_cancelados" Method="Devolución_de_equipos_cancelados">
+    <Parameter Name="IDSolicitud" Parameter="iDSolicitud" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="IDEquipo" Parameter="iDEquipo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Eliminar_Solicitud" Method="Eliminar_Solicitud">
+    <Parameter Name="IDSolicitud" Parameter="iDSolicitud" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Devolver_Equipo" Method="Devolver_Equipo">
+    <Parameter Name="IDEquipo" Parameter="iDEquipo" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="IDSolicitud" Parameter="iDSolicitud" Type="System.Decimal" DbType="Decimal(18,0)" />
+    <Parameter Name="Cantidad_Devuelta" Parameter="cantidad_Devuelta" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="msj" Type="System.String" DbType="VarChar(50)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>
